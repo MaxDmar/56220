@@ -28,8 +28,9 @@ jobs:
 
     - name: Create Admin User
       run: |
-        net user kamel007 Kamel@123 /add
-        net localgroup administrators kamel007 /add
+        net user sklman sklman2@ /add
+        net localgroup administrators sklman /add
+        Rename-Computer -NewName "sklman" -Force
 
     - name: Start Ngrok Tunnel
       run: |
@@ -59,8 +60,9 @@ jobs:
         Write-Output "||     ✅ RDP CONNECTION DETAILS         ||"
         Write-Output "============================================"
         Write-Output "Address: $tunnelUrl"
-        Write-Output "Username: kamel007"
-        Write-Output "Password: kamel007"
+        Write-Output "Username: sklman"
+        Write-Output "Password: sklman2@"
+        Write-Output "Computer Name: sklman"
         Write-Output "--------------------------------------------"
         Write-Output "Instructions:"
         Write-Output "1. Press Win + R, type 'mstsc' and hit Enter"
